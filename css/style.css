@@ -112,7 +112,7 @@ code { background: var(--panel2); padding: 1px 6px; border-radius: 6px; font-siz
 
 .field { display: grid; gap: 8px; margin-bottom: 18px; }
 .field-label { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
-textarea, input[type="text"], input[type="number"], select {
+textarea, input[type="text"], input[type="number"], input[type="password"], select {
   width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; resize: vertical;
 }
 textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139, 92, 246, .25); }
@@ -124,6 +124,13 @@ textarea:focus, input:focus, select:focus { outline: none; border-color: var(--a
 }
 .ai-tag { background: var(--grad); color: #fff; }
 .local-tag { background: rgba(52, 211, 153, .15); color: var(--ok); border: 1px solid rgba(52, 211, 153, .35); }
+.paid-tag { display: inline-flex; align-items: center; padding: 0 7px; margin-left: 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1.7; vertical-align: middle; background: rgba(251, 191, 36, .16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, .4); }
+.paid-tag.lg { font-size: 11px; padding: 1px 9px; }
+.tpl-badge.paid { background: rgba(251, 191, 36, .85); color: #2a1d00; }
+.nav-item .paid-tag { margin-left: auto; flex: none; white-space: nowrap; }
+.est { font-size: 13.5px; background: var(--bg2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; margin: 0 0 14px; line-height: 1.5; }
+.notice { background: rgba(251, 191, 36, .1); border: 1px solid rgba(251, 191, 36, .4); color: #fde68a; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+.src-preview { display: block; max-width: 100%; max-height: 62vh; border-radius: 6px; }
 
 .check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; cursor: pointer; }
 .check input { margin-top: 5px; accent-color: var(--accent); width: 16px; height: 16px; }

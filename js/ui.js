@@ -151,7 +151,7 @@ export function chipGroup(items, current, onChange, cls = '') {
     }
   };
   render();
-  return { el: wrap, set(v) { current = v; render(); } };
+  return { el: wrap, set(v) { current = v; render(); }, setItems(next) { items = next; render(); } };
 }
 
 /** ラベル付きスライダー。戻り値 {el, set(v)} */

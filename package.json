@@ -1,0 +1,12 @@
+{
+  "name": "ai-generate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Generate: 画像生成・編集・写真修復・動画のツール集（Vercel版は fal.ai の Seedream / Wan に対応）",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node dev/server.mjs",
+    "dev:mock": "node dev/server.mjs --mock"
+  }
+}

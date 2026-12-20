@@ -12,12 +12,13 @@ export function useTemplate(tpl) {
 export function templateCard(tpl, onUse) {
   const tool = toolById(tpl.tool);
   const style = STYLES.find((s) => s.id === tpl.style);
-  const sub = tpl.prompt || (tpl.tool === 'image2video' ? '画像をアップロードして動画に' : '画像をアップロードして適用');
+  const sub = tpl.prompt || tpl.settings?.prompt || (tpl.tool === 'image2video' ? '画像をアップロードして動画に' : '画像をアップロードして適用');
   return h('article', { class: 'tpl' },
     h('div', { class: 'tpl-thumb', style: { background: `linear-gradient(135deg, ${tpl.colors[0]}, ${tpl.colors[1]})` } },
       h('span', { class: 'tpl-emoji', 'aria-hidden': 'true' }, tpl.emoji),
       h('div', { class: 'tpl-badges' },
         h('span', { class: 'tpl-badge' }, tool.badge),
+        tool.paid ? h('span', { class: 'tpl-badge paid' }, '有料') : null,
         style && style.id !== 'none' ? h('span', { class: 'tpl-badge' }, style.label) : null)),
     h('div', { class: 'tpl-body' },
       h('h3', {}, tpl.title),

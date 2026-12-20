@@ -27,8 +27,14 @@
 <dialog id="settingsDlg" class="dlg">
   <form method="dialog" class="dlg-body" id="settingsForm">
     <h2>設定</h2>
+    <div class="field">
+      <span class="field-label">有料モデル（Seedream / Wan）</span>
+      <input id="codeInput" type="password" autocomplete="off" spellcheck="false" placeholder="アクセスコード">
+      <span class="hint" id="serverStatus"></span>
+      <span class="hint">コードはこのブラウザにだけ保存され、サーバーでの確認に使われます。API キー自体はサーバーにあり、ブラウザには渡りません。</span>
+    </div>
     <label class="field">
-      <span class="field-label">画像生成エンドポイント（URLテンプレート）</span>
+      <span class="field-label">無料の画像生成エンドポイント（URLテンプレート）</span>
       <input id="endpointInput" type="text" spellcheck="false" autocomplete="off">
       <span class="hint">使える置換: <code>{prompt}</code> <code>{width}</code> <code>{height}</code> <code>{seed}</code> <code>{model}</code>。GETで画像を返すサービスなら差し替えられます（CORSの許可があるとダウンロード・動画化も使えます）。</span>
     </label>

@@ -8,11 +8,11 @@ export const toolsView = {
   mount(root) {
     root.append(h('section', {},
       h('h1', { class: 'page-title' }, 'すべてのツール'),
-      h('p', { class: 'muted' }, '「AI」と付いたものは外部の生成サービスを使います。それ以外はブラウザの中だけで動作し、画像は外部へ送信されません。'),
+      h('p', { class: 'muted' }, '「AI」と付いたものは外部の生成サービスを使います（「有料」は fal.ai の従量課金で、アクセスコードが必要）。それ以外はブラウザの中だけで動作し、画像は外部へ送信されません。'),
       h('div', { class: 'tool-grid' }, TOOLS.map((t) =>
         h('a', { class: 'tool-card', href: '#/' + t.id },
           h('span', { class: 'tool-ic', html: icon(t.icon, 26) }),
-          h('h3', {}, t.name, t.ai ? h('span', { class: 'ai-tag' }, 'AI') : null),
+          h('h3', {}, t.name, t.ai ? h('span', { class: 'ai-tag' }, 'AI') : null, t.paid ? h('span', { class: 'paid-tag' }, '有料') : null),
           h('p', { class: 'muted' }, t.desc))))));
   },
 };
@@ -50,6 +50,7 @@ export const historyView = {
             h('p', { class: 'clamp2' }, it.prompt || it.meta || ''),
             it.prompt && it.meta ? h('p', { class: 'muted small' }, it.meta) : null,
             h('div', { class: 'hist-actions' },
+              it.href ? h('a', { class: 'btn sm', href: it.href, target: '_blank', rel: 'noopener' }, '開く') : null,
               it.tool === 'text2image' && it.prompt
                 ? h('button', { type: 'button', class: 'btn sm', onclick: () => { pending.set({ prompt: it.prompt, ...(it.opts || {}) }); location.hash = '#/text2image'; } }, 'この条件で再利用') : null,
               h('button', { type: 'button', class: 'icon-btn', 'aria-label': '削除', title: '削除', html: icon('trash', 16), onclick: () => { history.remove(it.id); render(); } })))));
@@ -62,7 +63,7 @@ export const historyView = {
 
     root.append(h('section', {},
       h('div', { class: 'page-head' }, h('h1', { class: 'page-title' }, '生成履歴'), h('span', { class: 'spacer' }), clearBtn),
-      h('p', { class: 'muted' }, 'このブラウザの中にだけ保存されています（最大60件）。動画・編集・修復は縮小サムネイルのみ残り、ファイル本体は保存されません。'),
+      h('p', { class: 'muted' }, 'このブラウザの中にだけ保存されています（最大60件）。端末内で作った動画・編集・修復は縮小サムネイルのみ残り、ファイル本体は保存されません。AI動画は fal.ai 上のURL（期限あり）を保存しています。'),
       bar, grid));
     render();
   },

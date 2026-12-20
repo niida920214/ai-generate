@@ -6,8 +6,10 @@ export const GROUPS = [
 ];
 
 export const TOOLS = [
-  { id: 'image2video', group: 'video', name: '画像から動画生成', badge: '動画', icon: 'film',
-    desc: '1枚の画像にズーム・パンなどのカメラワークを付けて、MP4/WebM動画に書き出します。', ai: false },
+  { id: 'aivideo', group: 'video', name: 'AI動画生成（Wan）', badge: 'AI動画', icon: 'film', ai: true, paid: true,
+    desc: '画像と動きの説明から、Wan が動きのある動画を生成します。fal.ai の従量課金（要アクセスコード）。' },
+  { id: 'image2video', group: 'video', name: 'カメラワーク動画', badge: '動画', icon: 'film',
+    desc: '1枚の画像にズーム・パンなどのカメラワークを付けて、MP4/WebM動画に書き出します（無料・端末内）。', ai: false },
   { id: 'editor', group: 'image', name: '画像エディター', badge: '編集', icon: 'sliders',
     desc: '明るさ・色味・フィルター・回転・トリミングを、ブラウザ内で調整して保存します。', ai: false },
   { id: 'text2image', group: 'image', name: 'テキストから画像生成', badge: '画像生成', icon: 'sparkle',
@@ -73,6 +75,10 @@ export const TEMPLATES = [
     settings: { preset: 'fade' } },
   { id: 'fox-logo', tool: 'text2image', title: 'キツネのロゴ', emoji: '🦊', colors: ['#ea580c', '#fde68a'],
     prompt: 'シンプルでモダンなキツネのロゴマーク、ミニマル、白背景', style: 'illustration', ratio: '1:1' },
+  { id: 'ai-video-person', tool: 'aivideo', title: '写真が動き出す（Wan）', emoji: '✨', colors: ['#7e22ce', '#f472b6'],
+    settings: { prompt: '人物がゆっくりこちらを向いて微笑む。髪が風でなびき、カメラはゆっくり寄っていく。' } },
+  { id: 'ai-video-scenery', tool: 'aivideo', title: '風景に命を吹き込む（Wan）', emoji: '🌊', colors: ['#0369a1', '#34d399'],
+    settings: { prompt: '雲がゆっくり流れ、水面がきらきら光る。木々が風で静かに揺れる。' } },
   { id: 'motion-pan', tool: 'image2video', title: '横にパンする風景', emoji: '🎥', colors: ['#1d4ed8', '#a78bfa'],
     settings: { motion: 'panRight', duration: 8 } },
   { id: 'pixel-castle', tool: 'text2image', title: 'ドット絵のお城', emoji: '🏰', colors: ['#7c3aed', '#22d3ee'],
@@ -93,10 +99,12 @@ export const TEMPLATES = [
  * 探索の入力欄: 文章と添付の有無から、どのツールへ送るかを決める。
  * （サーバー側のAIエージェントの代わりに、キーワードで判定する簡易ルーター）
  */
-export function routeIntent(text, hasImage) {
+export function routeIntent(text, hasImage, { paid = false } = {}) {
   const t = (text || '').toLowerCase();
   if (hasImage) {
-    if (/動画|動か|ムービー|ズーム|パン|カメラ|アニメーション|video|animate|movie/.test(t)) return 'image2video';
+    // ズーム・パン等のカメラワーク指定は無料の端末内ツール。それ以外の「動画にして」は、使えるならAI(Wan)へ
+    if (/ズーム|パン|カメラワーク|kenburns/.test(t)) return 'image2video';
+    if (/動画|動か|ムービー|アニメーション|カメラ|video|animate|movie/.test(t)) return paid ? 'aivideo' : 'image2video';
     if (/修復|復元|復活|よみがえ|蘇|高画質|鮮明|ぼやけ|ノイズ|色あせ|古い|拡大|restore|enhance|upscale|denoise/.test(t)) return 'restore';
     return 'editor';
   }

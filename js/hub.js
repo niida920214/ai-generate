@@ -3,6 +3,7 @@ import { h, icon, toast, isImageFile } from './ui.js';
 import { TOOLS, TEMPLATES, routeIntent, toolById } from './data.js';
 import { pending } from './store.js';
 import { templateCard, useTemplate } from './tpl.js';
+import { probe, canUsePaid } from './api.js';
 
 export default {
   title: '探索',
@@ -52,8 +53,8 @@ export default {
       const text = ta.value.trim();
       sendBtn.disabled = !text && !file;
       if (text || file) {
-        const t = toolById(routeIntent(text, !!file));
-        hint.innerHTML = `${icon('arrow', 14)} <b>${t.name}</b> に送ります`;
+        const t = toolById(routeIntent(text, !!file, { paid: canUsePaid() }));
+        hint.innerHTML = `${icon('arrow', 14)} <b>${t.name}</b> に送ります${t.paid ? '（有料）' : ''}`;
       } else {
         hint.textContent = '文章だけなら画像生成、画像を添付すると内容に応じて動画化・修復・編集へ送ります。';
       }
@@ -62,7 +63,7 @@ export default {
     function send() {
       const text = ta.value.trim();
       if (!text && !file) return;
-      const tool = routeIntent(text, !!file);
+      const tool = routeIntent(text, !!file, { paid: canUsePaid() });
       pending.set({ prompt: text, file, autorun: tool === 'text2image' });
       location.hash = '#/' + tool;
     }
@@ -110,9 +111,13 @@ export default {
       h('h2', { class: 'section-title' }, 'テンプレート'),
       h('div', { class: 'tpl-grid' }, TEMPLATES.map((t) => templateCard(t, useTemplate)))));
     refresh();
+    probe().then(() => { if (root.isConnected) refresh(); });
+    const onServer = () => { if (root.isConnected) refresh(); };
+    document.addEventListener('aig:server-changed', onServer);
     ta.focus({ preventScroll: true });
 
     return () => {
+      document.removeEventListener('aig:server-changed', onServer);
       if (rec) { try { rec.abort(); } catch { /* noop */ } }
       if (objUrl) URL.revokeObjectURL(objUrl);
     };
