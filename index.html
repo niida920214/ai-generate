@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Generate — 画像・動画をつくるAIツール集</title>
+<meta name="description" content="文章から画像を生成、写真の編集・修復、1枚の画像から動画まで。ひとつの画面で使えるクリエイティブツール集。">
+<meta name="theme-color" content="#0b0c14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6l2.2 6.6L25 15l-6.8 2.4L16 24l-2.2-6.6L7 15l6.8-2.4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app">
+  <aside id="sidebar" class="sidebar" aria-label="メニュー"></aside>
+  <div id="scrim" class="scrim"></div>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="メニューを開閉"></button>
+      <span class="spacer"></span>
+      <button id="settingsBtn" class="btn ghost" type="button"></button>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<dialog id="settingsDlg" class="dlg">
+  <form method="dialog" class="dlg-body" id="settingsForm">
+    <h2>設定</h2>
+    <label class="field">
+      <span class="field-label">画像生成エンドポイント（URLテンプレート）</span>
+      <input id="endpointInput" type="text" spellcheck="false" autocomplete="off">
+      <span class="hint">使える置換: <code>{prompt}</code> <code>{width}</code> <code>{height}</code> <code>{seed}</code> <code>{model}</code>。GETで画像を返すサービスなら差し替えられます（CORSの許可があるとダウンロード・動画化も使えます）。</span>
+    </label>
+    <p class="hint warn">URLにAPIキーを含めると、そのURLが履歴（このブラウザのlocalStorage）にも保存されます。共有PCでは使わないでください。</p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="settingsReset">初期値に戻す</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="settingsCancel">閉じる</button>
+      <button type="submit" class="btn primary" value="save">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
